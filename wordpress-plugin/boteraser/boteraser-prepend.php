@@ -1,6 +1,5 @@
 <?php
 
-
 if (defined('ABSPATH') || defined('BOT_ERASER_PREPEND') || PHP_SAPI === 'cli') {
     return;
 }

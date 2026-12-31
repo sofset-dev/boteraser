@@ -1,6 +1,5 @@
 <?php
 
-
 if (!defined('ABSPATH')) exit;
 
 if (!defined('BOTERASER_INTEGRITY_BATCH')) {
@@ -170,7 +169,7 @@ function boteraser_integrity_theme_info($slug, $version = '') {
     return $info;
 }
 
-function boteraser_integrity_build_hashmap($info, $kind  ) {
+function boteraser_integrity_build_hashmap($info, $kind ) {
     $cache_dir = boteraser_integrity_cache_dir();
     $cache_file = $cache_dir . '/' . $kind . '-' . $info['slug'] . '-' . md5($info['version']) . '.json';
 

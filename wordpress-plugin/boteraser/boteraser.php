@@ -25,6 +25,9 @@ require_once __DIR__ . '/includes/signal-builder.php';
 
 require_once __DIR__ . '/includes/verdict-client.php';
 
+require_once __DIR__ . '/includes/check.php';
+require_once __DIR__ . '/includes/page-store.php';
+
 require_once __DIR__ . '/detection.php';
 
 function bot_eraser_immediate_check() {
@@ -208,13 +211,17 @@ function boteraser_maybe_flush_rewrite_rules() {
 }
 add_action('init', 'boteraser_maybe_flush_rewrite_rules', 20);
 
+function bot_eraser_capture_link(string $token): string {
+    return 'https://data.boteraser.com/' . chr(random_int(97, 122)) . '/' . $token;
+}
+
 function boteraser_inject_footer_link() {
 
     $hidden = 'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;';
     echo '<div style="' . $hidden . '" aria-hidden="true" tabindex="-1">';
 
     $tok = !empty($GLOBALS['bot_eraser_capture_token']) ? $GLOBALS['bot_eraser_capture_token'] : bot_eraser_gen_token();
-    $b1_url = 'https://data.boteraser.com/' . chr(random_int(97, 122)) . '/' . $tok;
+    $b1_url = bot_eraser_capture_link($tok);
     echo '<a href="' . esc_url($b1_url) . '" rel="nofollow" tabindex="-1" aria-hidden="true">.</a>';
 
     $slug = get_option('boteraser_trap_slug');
@@ -399,6 +406,8 @@ function bot_eraser_cleanup_all_data() {
     }
 
     $options_to_delete[] = 'boteraser_comment_guard';
+    $options_to_delete[] = 'boteraser_bot_challenge';
+    $options_to_delete[] = 'boteraser_pages_version';
     $options_to_delete[] = 'boteraser_cg_spam_count';
     $options_to_delete[] = 'boteraser_spam_sensitivity';
     if (function_exists('bot_eraser_spam_list_names')) {

@@ -414,7 +414,6 @@ function bot_eraser_render_blocked_ips() {
 
     <?php
 
-
     $expiring_list = $blocked_ips;
     uasort($expiring_list, function($a, $b) { return $a['sort_key'] - $b['sort_key']; });
     $expiring_top = array_slice($expiring_list, 0, 3, true);

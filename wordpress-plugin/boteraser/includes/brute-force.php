@@ -145,7 +145,7 @@ function bot_eraser_bf_enforce_soft_block($user, $username = '', $password = '')
     if ($remaining <= 0) return $user;
     $minutes = (int) ceil($remaining / 60);
     return new WP_Error('bot_eraser_locked', sprintf(
-        /* translators: %d: minutes until the lockout expires */
+
         _n(
             'Too many failed login attempts. Please try again in %d minute.',
             'Too many failed login attempts. Please try again in %d minutes.',

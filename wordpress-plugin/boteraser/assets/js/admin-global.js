@@ -1,10 +1,4 @@
-/**
- * Boteraser Global Admin JavaScript
- * Loaded on all admin pages and frontend when admin bar is visible.
- *
- * @package Boteraser
- * @version 1.0.0
- */
+
 
 (function() {
     'use strict';

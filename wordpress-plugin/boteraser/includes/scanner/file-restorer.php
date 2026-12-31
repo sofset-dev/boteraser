@@ -1,6 +1,5 @@
 <?php
 
-
 if (!defined('ABSPATH')) exit;
 
 function boteraser_restorer_resolve_source($rel_path) {

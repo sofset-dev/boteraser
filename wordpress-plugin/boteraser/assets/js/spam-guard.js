@@ -1,7 +1,6 @@
 (function () {
     'use strict';
 
-
     function guard(field) {
         var form = field.form;
         if (!form) return;

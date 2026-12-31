@@ -1,6 +1,5 @@
 <?php
 
-
 if (!defined('ABSPATH')) exit;
 
 function boteraser_quarantine_dir() {

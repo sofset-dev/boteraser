@@ -1,6 +1,5 @@
 <?php
 
-
 if (!defined('ABSPATH') && !defined('BOT_ERASER_PREPEND')) {
     exit;
 }

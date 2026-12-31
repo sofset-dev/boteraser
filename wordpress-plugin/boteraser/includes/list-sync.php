@@ -234,7 +234,7 @@ function bot_eraser_list_sync_one(string $name, string $api_key): bool {
     $etag = $is_rules && !is_file(bot_eraser_list_dir() . $name . '.php')
         ? '' : (string) get_option('bot_eraser_list_etag_' . $name, '');
     $response = wp_remote_post(BOT_ERASER_LIST_URL, [
-        'body'    => ['api_key' => $api_key, 'list' => $name],
+        'body'    => ['api_key' => $api_key, 'list' => $name, 'challenge' => bot_eraser_challenge_enabled() ? 1 : 0],
         'headers' => ['If-None-Match' => $etag],
         'timeout' => 20,
     ]);

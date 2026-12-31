@@ -1,6 +1,5 @@
 <?php
 
-
 if (!defined('ABSPATH')) {
     exit;
 }
@@ -1260,7 +1259,7 @@ function bot_eraser_render_page_header($args = array()) {
         </div>
 
         <?php if (!empty($args['aside'])): ?>
-            <?php echo $args['aside']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+            <?php echo $args['aside']; ?>
         <?php endif; ?>
     </div>
     <?php
@@ -1538,7 +1537,7 @@ function bot_eraser_render_settings_page() {
             $dash_context_parts[] = sprintf(__('Last scan: %s ago', 'bot-eraser'), human_time_diff($last_scan_timestamp, time()));
         }
         $dash_context_parts[] = sprintf(
-            /* translators: 1: number of files scanned, 2: scan duration in seconds */
+
             __('%1$s files, %2$ss', 'bot-eraser'),
             number_format_i18n((int) $last_scan_summary['files_scanned']),
             (int) ($last_scan_for_dash['duration'] ?? 0)
@@ -2126,7 +2125,7 @@ function bot_eraser_render_settings_page() {
                                         $label = $option . ' ' . __('min', 'bot-eraser');
                                         if ($option >= 60) {
                                             $hours = $option / 60;
-                                            /* translators: %d: number of hours */
+
                                             $label = sprintf(_n('%d hour', '%d hours', $hours, 'bot-eraser'), $hours);
                                         }
                                         printf(
@@ -2148,7 +2147,7 @@ function bot_eraser_render_settings_page() {
                                         $label = $option . ' ' . __('min', 'bot-eraser');
                                         if ($option >= 60) {
                                             $hours = $option / 60;
-                                            /* translators: %d: number of hours */
+
                                             $label = sprintf(_n('%d hour', '%d hours', $hours, 'bot-eraser'), $hours);
                                         }
                                         printf(
@@ -2245,7 +2244,7 @@ function bot_eraser_render_settings_page() {
                     <p style="margin:10px 0 0;font-size:12px;color:#9ca3af;">
                         <?php _e('Country ranges are matched locally on this server; visitor addresses are not sent anywhere for geolocation.', 'bot-eraser'); ?>
                         <?php printf(
-                            /* translators: %s: DB-IP attribution link, required by the CC BY 4.0 licence */
+
                             __('Geolocation data: %s, licensed under CC BY 4.0.', 'bot-eraser'),
                             '<a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a>'
                         ); ?>
@@ -2274,6 +2273,25 @@ function bot_eraser_render_settings_page() {
                 </div>
                 </div>
             </div>
+
+                <?php $be_ch_on = bot_eraser_challenge_enabled(); ?>
+                <div class="boteraser-card be-sys-card" id="be-ch-card" style="margin-bottom:var(--be-section-gap);">
+                    <div class="boteraser-card-header">
+                        <h2 class="boteraser-card-title"><?php echo bot_eraser_icon('shield'); ?> <?php _e('Bot Challenge', 'bot-eraser'); ?></h2>
+                        <label class="boteraser-toggle-label">
+                            <input type="checkbox" id="be-ch-toggle" data-nonce="<?php echo esc_attr(wp_create_nonce('boteraser_ajax')); ?>" <?php checked($be_ch_on); ?>>
+                            <span class="boteraser-toggle-slider"></span>
+                            <span class="boteraser-toggle-text" id="be-ch-text"><?php echo $be_ch_on ? esc_html__('On', 'bot-eraser') : esc_html__('Off', 'bot-eraser'); ?></span>
+                        </label>
+                    </div>
+                    <p class="boteraser-card-intro" style="margin:0 0 8px;font-size:13px;color:#6b7280;">
+                        <?php esc_html_e('New visitors are checked before the page opens. People usually pass without doing anything, doubtful visitors hold a button for two seconds, and bots are stopped. Verified search engines and your whitelist are never checked.', 'bot-eraser'); ?>
+                        <span id="be-ch-status" class="be-bf-save-status"></span>
+                    </p>
+                    <p class="boteraser-card-intro" style="margin:0;font-size:13px;color:#6b7280;">
+                        <?php esc_html_e('While this is on, full-page caching is turned off so that stored pages cannot be read without the check. If Cloudflare stores your pages, set its Edge TTL to use the cache-control header from your site.', 'bot-eraser'); ?>
+                    </p>
+                </div>
 
                 <?php $be_cg_on = bot_eraser_cg_is_enabled(); ?>
                 <div class="boteraser-card be-sys-card" id="be-cg-card" style="margin-bottom:var(--be-section-gap);">
@@ -3097,7 +3115,7 @@ function boteraser_render_scanner_page() {
                     'icon'     => 'shield',
                     'checked'  => bot_eraser_bf_is_enabled(),
                     'hint'     => sprintf(
-                        /* translators: 1: max attempts, 2: window in minutes */
+
                         __('Runtime login protection. After %1$d failed attempts in %2$d minutes, the IP is redirected to cloud for fingerprinting and global blocking. Configured on the Dashboard.', 'bot-eraser'),
                         bot_eraser_bf_max_attempts(),
                         bot_eraser_bf_window_minutes()
@@ -3318,7 +3336,7 @@ function boteraser_render_scanner_page() {
             $score_context_parts[] = sprintf(__('Last scan: %s ago', 'bot-eraser'), human_time_diff($completed_at));
         }
         $score_context_parts[] = sprintf(
-            /* translators: 1: number of files scanned, 2: scan duration in seconds */
+
             __('%1$s files, %2$ss', 'bot-eraser'),
             number_format_i18n((int) $summary['files_scanned']),
             (int) $summary['duration']
@@ -4421,6 +4439,25 @@ function boteraser_ajax_save_comment_guard() {
     wp_send_json_success(array('enabled' => $enabled));
 }
 add_action('wp_ajax_boteraser_save_comment_guard', 'boteraser_ajax_save_comment_guard');
+
+function boteraser_ajax_save_bot_challenge() {
+    if (!current_user_can('manage_options')) {
+        wp_send_json_error('Permission denied', 403);
+    }
+    if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'boteraser_ajax')) {
+        wp_send_json_error('Security check failed', 403);
+    }
+
+    $enabled = !empty($_POST['enabled']) && $_POST['enabled'] !== 'false' ? 1 : 0;
+
+    update_option('boteraser_bot_challenge', $enabled, true);
+    wp_schedule_single_event(time(), 'bot_eraser_list_sync_once');
+    wp_cache_delete('boteraser_bot_challenge', 'options');
+    wp_cache_delete('alloptions', 'options');
+
+    wp_send_json_success(array('enabled' => $enabled));
+}
+add_action('wp_ajax_boteraser_save_bot_challenge', 'boteraser_ajax_save_bot_challenge');
 
 function boteraser_ajax_save_spam_sensitivity() {
     if (!current_user_can('manage_options')) {

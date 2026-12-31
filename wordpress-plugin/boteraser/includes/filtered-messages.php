@@ -1,6 +1,5 @@
 <?php
 
-
 if (!defined('ABSPATH')) {
     exit;
 }
@@ -159,7 +158,7 @@ function bot_eraser_render_spam_comments() {
                 </p>
                 <div class="boteraser-filter-bar">
                     <div class="boteraser-filter-group">
-                        <?php echo $tab('all', __('All', 'bot-eraser'), $n_spam + $n_held) . $tab('spam', __('Sent to Spam', 'bot-eraser'), $n_spam) . $tab('held', __('Held for approval', 'bot-eraser'), $n_held); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+                        <?php echo $tab('all', __('All', 'bot-eraser'), $n_spam + $n_held) . $tab('spam', __('Sent to Spam', 'bot-eraser'), $n_spam) . $tab('held', __('Held for approval', 'bot-eraser'), $n_held); ?>
                     </div>
                     <form method="get" style="margin:0 0 0 auto;display:flex;align-items:center;gap:8px;">
                         <input type="hidden" name="page" value="bot-eraser-filtered-messages">
@@ -229,7 +228,7 @@ function bot_eraser_render_spam_comments() {
                                 ); ?>
                             </div>
                             <div class="boteraser-pagination-links">
-                                <?php echo paginate_links(array( // phpcs:ignore WordPress.Security.EscapeOutput
+                                <?php echo paginate_links(array(
                                     'base'      => add_query_arg(array('paged' => '%#%', 'view' => $view, 'per_page' => $per_page)),
                                     'format'    => '',
                                     'prev_text' => '&laquo;',
@@ -318,7 +317,7 @@ function bot_eraser_render_spam_comments() {
                                 ); ?>
                             </div>
                             <div class="boteraser-pagination-links">
-                                <?php echo paginate_links(array( // phpcs:ignore WordPress.Security.EscapeOutput
+                                <?php echo paginate_links(array(
                                     'base'      => add_query_arg(array('fpaged' => '%#%', 'view' => $view, 'per_page' => $per_page, 'paged' => $current_page)),
                                     'format'    => '',
                                     'prev_text' => '&laquo;',

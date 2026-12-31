@@ -25,6 +25,11 @@ function bot_eraser_ts_fcrdns_ok($ip, $ptr_host) {
 
     $forward = @gethostbyname($ptr_host);
     $ok = ($forward && $forward === $ip);
+    if (!$ok && strpos($ip, ':') !== false) {
+        foreach ((array) @dns_get_record($ptr_host, DNS_AAAA) as $r) {
+            $ok = $ok || inet_pton((string) ($r['ipv6'] ?? '::')) === inet_pton($ip);
+        }
+    }
     set_transient($key, $ok ? '1' : '0', 6 * HOUR_IN_SECONDS);
     return $ok;
 }
@@ -86,7 +91,8 @@ function bot_eraser_build_server_context($ip, array $overrides = []) {
     $grace = (int) ($config['js_grace_seconds'] ?? 0);
     $js_missing = $grace > 0 && (time() - $first) >= $grace
         && function_exists('bot_eraser_check_js_signal_missing')
-        && bot_eraser_check_js_signal_missing($ip);
+        && bot_eraser_check_js_signal_missing($ip)
+        && !bot_eraser_check_measured();
 
     $uri  = $_SERVER['REQUEST_URI'] ?? '';
 
@@ -186,7 +192,9 @@ function bot_eraser_ts_handle_request() {
         if (($n % 2) === 1 && function_exists('bot_eraser_emit_analyze_capture')) {
             bot_eraser_emit_analyze_capture($token, true);
         }
+
     }
+    bot_eraser_check_pages((int) $ctx['request_count']);
 }
 add_action('template_redirect', 'bot_eraser_ts_handle_request', 2);
 

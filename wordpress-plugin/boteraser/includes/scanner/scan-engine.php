@@ -1,6 +1,5 @@
 <?php
 
-
 if (!defined('ABSPATH')) exit;
 
 define('BOTERASER_SCAN_VERSION', '1.0');

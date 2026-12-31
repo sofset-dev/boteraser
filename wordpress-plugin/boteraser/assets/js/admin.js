@@ -1,23 +1,12 @@
-/**
- * Boteraser Admin JavaScript
- * Premium WordPress Plugin UI
- *
- * @package Boteraser
- * @version 1.0.0
- */
+
 
 (function($) {
     'use strict';
 
     window.Boteraser = window.Boteraser || {};
 
-    /**
-     * Utility functions
-     */
     Boteraser.Utils = {
-        /**
-         * Simple hash function for API key comparison
-         */
+
         simpleHash: function(str) {
             var hash = 0;
             if (str.length === 0) return hash.toString(16);
@@ -29,16 +18,10 @@
             return Math.abs(hash).toString(16);
         },
 
-        /**
-         * Format number with commas
-         */
         formatNumber: function(num) {
             return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
         },
 
-        /**
-         * Format bytes to human readable
-         */
         formatBytes: function(bytes, decimals) {
             if (bytes === 0) return '0 Bytes';
             var k = 1024;
@@ -48,9 +31,6 @@
             return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
         },
 
-        /**
-         * Format uptime to human readable
-         */
         formatUptime: function(seconds) {
             var days = Math.floor(seconds / 86400);
             var hours = Math.floor((seconds % 86400) / 3600);
@@ -62,9 +42,6 @@
             return parts.length > 0 ? parts.join(' ') : '0m';
         },
 
-        /**
-         * Debounce function
-         */
         debounce: function(func, wait) {
             var timeout;
             return function() {
@@ -77,9 +54,6 @@
         }
     };
 
-    /**
-     * SVG Icons
-     */
     Boteraser.Icons = {
         shield: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>',
         shieldCheck: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>',
@@ -114,9 +88,6 @@
         trash: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>'
     };
 
-    /**
-     * API Key Validation Module
-     */
     Boteraser.ApiKey = {
         $input: null,
         $wrapper: null,
@@ -232,9 +203,6 @@
         }
     };
 
-    /**
-     * Progress Bar Module
-     */
     Boteraser.ProgressBar = {
         $bar: null,
         $fill: null,
@@ -257,25 +225,16 @@
         }
     };
 
-    /**
-     * Stats Animation Module — count-up with easeOutExpo easing + scale pop
-     */
     Boteraser.Stats = {
         init: function() {
             this.animateCounters();
             this.animateHeroKpis();
         },
 
-        /**
-         * EaseOutExpo: fast start, gentle landing
-         */
         easeOutExpo: function(t) {
             return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
         },
 
-        /**
-         * Animate a single element from 0 to its target numeric value.
-         */
         animateValue: function($el, target, duration, formatFn) {
             var self = this;
             var startTime = null;
@@ -293,6 +252,7 @@
                 if (progress < 1) {
                     requestAnimationFrame(step);
                 } else {
+
                     $el.text(formatFn(target));
                     $el.css({ transform: 'scale(1.08)', transition: 'transform 0.15s ease' });
                     requestAnimationFrame(function() {
@@ -306,6 +266,7 @@
 
         animateCounters: function() {
             var self = this;
+
             $('.boteraser-stat-value[data-count]').each(function() {
                 var $this = $(this);
                 var target = parseInt($this.data('count'), 10);
@@ -322,9 +283,11 @@
 
         animateHeroKpis: function() {
             var self = this;
+
             $('.boteraser-hero-kpi-value').each(function() {
                 var $this = $(this);
                 var text = $this.text().trim();
+
                 var match = text.match(/^([\d,]+)/);
                 if (!match) return;
                 var target = parseInt(match[1].replace(/,/g, ''), 10);
@@ -338,10 +301,6 @@
         }
     };
 
-
-    /**
-     * Form Submission Handler
-     */
     Boteraser.Forms = {
         init: function() {
             this.bindManualExecution();
@@ -360,9 +319,6 @@
         }
     };
 
-    /**
-     * Tooltips Module
-     */
     Boteraser.Tooltips = {
         init: function() {
             var self = this;
@@ -374,7 +330,7 @@
         },
 
         show: function($el, text) {
-            this.hide(); // Remove any existing tooltips
+            this.hide();
 
             var $tooltip = $('<div class="boteraser-tooltip">' + text + '</div>');
             $('body').append($tooltip);
@@ -403,9 +359,6 @@
         }
     };
 
-    /**
-     * Sparkline Charts Module — SVG-based with gradient fill
-     */
     Boteraser.Sparklines = {
         init: function() {
             var self = this;
@@ -441,7 +394,7 @@
 
             var W = 120;
             var H = 36;
-            var pad = 2; // padding so the stroke doesn't clip at edges
+            var pad = 2;
 
             var min = Math.min.apply(null, data);
             var max = Math.max.apply(null, data);
@@ -505,9 +458,6 @@
         }
     };
 
-    /**
-     * Smooth Scroll
-     */
     Boteraser.SmoothScroll = {
         init: function() {
             $('a[href^="#"]').on('click', function(e) {
@@ -522,10 +472,8 @@
         }
     };
 
-    /**
-     * Initialize on document ready
-     */
     $(document).ready(function() {
+
         if (!$('.boteraser-wrap').length) return;
 
         console.log('Boteraser: Initializing admin interface');
@@ -633,7 +581,7 @@
                     html += '<pre>' + (data.response || 'No response received') + '</pre>';
                     html += '</div>';
 
-                    html += '</div>'; // boteraser-results-grid
+                    html += '</div>';
 
                     html += '<div class="boteraser-results-footer">';
                     html += '<span class="boteraser-status-badge ' + statusClass + '">' + statusClass.toUpperCase() + '</span>';
@@ -689,15 +637,13 @@
             }
         }
 
-
         $(window).on('load', function() {
             alignManualExecutionCard();
         });
 
-
         console.log('Boteraser: Admin interface ready');
         });
-    
+
         Boteraser.SnapshotTabs = {
             init: function() {
                 var snap = document.querySelector('[data-snapshot]');
@@ -721,7 +667,7 @@
                 });
             }
         };
-    
+
         Boteraser.LiveTraffic = {
             canvas: null,
             toggleBtn: null,
@@ -736,19 +682,19 @@
             hoverSlot: -1,
             bars: null,
             timer: null,
-    
+
             init: function() {
                 this.canvas = document.getElementById('be-live-canvas-dash');
                 this.toggleBtn = document.getElementById('be-live-toggle-dash');
                 this.statusEl = document.getElementById('be-live-status-dash');
                 this.latestEl = document.getElementById('be-live-latest-dash');
                 if (!this.canvas || !this.toggleBtn) return;
-    
+
                 this.ctx = this.canvas.getContext('2d');
                 this.bars = new Array(60).fill(0);
                 this.resize();
                 window.addEventListener('resize', this.resize.bind(this));
-    
+
                 var self = this;
                 this.toggleBtn.addEventListener('click', function() {
                     self.running = !self.running;
@@ -769,7 +715,7 @@
                         clearTimeout(self.timer);
                     }
                 });
-    
+
                 var canvas = this.canvas;
                 canvas.addEventListener('mousemove', function(e) {
                     var mx = e.clientX - canvas.getBoundingClientRect().left;
@@ -781,7 +727,7 @@
                     if (self.data) self.draw();
                 });
             },
-    
+
             resize: function() {
                 this.W = this.canvas.clientWidth;
                 this.H = this.canvas.clientHeight;
@@ -790,20 +736,20 @@
                 this.bw = this.W / 60;
                 if (this.data) this.draw();
             },
-    
+
             draw: function() {
                 var x = this.ctx, W = this.W, H = this.H, d = this.data;
                 if (!d) return;
                 var b = d.buckets || [];
                 x.clearRect(0, 0, W, H);
-    
+
                 var maxVal = 1;
                 for (var i = 0; i < 60; i++) {
                     if (!b[i]) continue;
                     maxVal = Math.max(maxVal, b[i][0] + b[i][1] + b[i][2]);
                 }
                 var hm = H - 10;
-    
+
                 for (var i = 0; i < 60; i++) {
                     var total = 0, errs = 0;
                     if (b[i]) {
@@ -816,15 +762,15 @@
                     var hv = Math.max(0, this.bars[i]);
                     var yp = H - hv - 2;
                     if (hv < 0.5) continue;
-    
+
                     if (errs > 0 && errs >= total * 0.3) x.fillStyle = '#ef4444';
                     else if (total >= 1) x.fillStyle = '#10b981';
                     else x.fillStyle = '#d1d5db';
-    
+
                     x.beginPath();
                     x.roundRect(xp, yp, this.bw - 1, hv, 2);
                     x.fill();
-    
+
                     if (this.hoverSlot === i) {
                         x.fillStyle = 'rgba(0,0,0,0.08)';
                         x.beginPath();
@@ -832,7 +778,7 @@
                         x.fill();
                     }
                 }
-    
+
                 x.strokeStyle = '#9ca3af';
                 x.lineWidth = 1;
                 x.setLineDash([3, 3]);
@@ -844,7 +790,7 @@
                 x.fillStyle = '#6b7280';
                 x.font = '9px sans-serif';
                 x.fillText('now', W - 24, H - 4);
-    
+
                 var l = this.latestEl;
                 if (d.latest && d.latest.length) {
                     l.style.display = 'block';
@@ -853,7 +799,7 @@
                         return '<span style="color:' + c + ';font-weight:600">' + e.code + '</span> <span style="color:#6b7280">' + e.ip + '</span> ' + e.path;
                     }).join(' &nbsp;|&nbsp; ');
                 }
-    
+
                 if (this.hoverSlot >= 0 && this.hoverSlot < 60 && b[this.hoverSlot]) {
                     var bk = b[this.hoverSlot];
                     var sa = (60 - this.hoverSlot) * 5;
@@ -875,7 +821,7 @@
                     x.textAlign = 'start';
                 }
             },
-    
+
             poll: function() {
                 if (!this.running) return;
                 var self = this;
@@ -894,26 +840,26 @@
                 this.timer = setTimeout(function() { self.poll(); }, 2000);
             }
         };
-    
+
         Boteraser.VulnCheck = {
             init: function() {
                 var btn = document.getElementById('be-vuln-check-btn');
                 var statusEl = document.getElementById('be-vuln-status');
                 if (!btn || !statusEl) return;
-    
+
                 var vulnData = (typeof boteraser_vuln !== 'undefined') ? boteraser_vuln : {};
                 var originalHtml = btn.innerHTML;
-    
+
                 btn.addEventListener('click', function() {
                     btn.disabled = true;
                     var saved = btn.innerHTML;
                     btn.innerHTML = (vulnData.iconLoader || '<svg width="16" height="16" class="animate-spin">…</svg>') + ' ' + (vulnData.lblChecking || 'Checking...');
                     statusEl.style.display = 'block';
-    
+
                     var fd = new FormData();
                     fd.append('action', 'boteraser_vuln_check');
                     fd.append('nonce', vulnData.nonce || '');
-    
+
                     fetch(vulnData.ajaxUrl || ajaxurl, { method: 'POST', body: fd, credentials: 'same-origin' })
                         .then(function(r) { return r.json(); })
                         .then(function(r) {
@@ -935,12 +881,9 @@
                 });
             }
         };
-    
+
     })(jQuery);
-    
-    /* ==========================================================================
-       Boteraser Security Scanner
-       ========================================================================== */
+
 (function($) {
     'use strict';
 
@@ -950,6 +893,7 @@
         ajaxUrl: '',
 
         init: function() {
+
             if ($('#be-scan-start-btn').length) {
                 this.nonce   = (window.boteraser_config && boteraser_config.scanNonce) || '';
                 this.ajaxUrl = (window.boteraser_config && boteraser_config.ajaxUrl) || ajaxurl;
@@ -1236,6 +1180,7 @@
                     modules[$(this).attr('name')] = $(this).is(':checked') ? '1' : '';
                 });
             } else {
+
                 modules = { mod_files:'1', mod_core:'1', mod_patterns:'1', mod_database:'1', mod_cron:'1', mod_permissions:'1' };
             }
 
@@ -1275,6 +1220,7 @@
 
         saveScannerModules: function($changed) {
             var modules = {};
+
             var prevVal = $changed ? !$changed.is(':checked') : null;
 
             $('[name^="mod_"]').each(function() {
@@ -1293,16 +1239,18 @@
         processChunk: function(context) {
             if (!this.running) return;
             var self = this;
+
             var MAX_FAILURES = 10;
 
             $.ajax({
                 url:     this.ajaxUrl,
                 type:    'POST',
                 data:    { action: 'boteraser_scan_chunk', nonce: this.nonce },
-                timeout: 150000  // 150s — longer than the PHP set_time_limit(120) budget
+                timeout: 150000
             })
                 .done(function(resp) {
                     if (!resp || !resp.success) {
+
                         self.consecutiveFailures = (self.consecutiveFailures || 0) + 1;
                         if (self.consecutiveFailures >= MAX_FAILURES) {
                             self.running = false;
@@ -1344,6 +1292,7 @@
                         });
                         self.onComplete(context, data);
                     } else {
+
                         self.consecutiveFailures = (self.consecutiveFailures || 0) + 1;
                         if (self.consecutiveFailures >= MAX_FAILURES) {
                             self.running = false;
@@ -1357,6 +1306,7 @@
                     }
                 })
                 .fail(function(xhr, status) {
+
                     self.consecutiveFailures = (self.consecutiveFailures || 0) + 1;
                     if (self.consecutiveFailures >= MAX_FAILURES) {
                         self.running = false;
@@ -1364,6 +1314,7 @@
                         self.updateProgress(context, 0, 'Scan stopped — server unreachable after ' + MAX_FAILURES + ' retries. Try again.', '');
                         return;
                     }
+
                     var base = (status === 'timeout') ? 5000 : 1000;
                     var delay = Math.min(30000, base * Math.pow(2, self.consecutiveFailures - 1));
                     self.updateProgress(context, null, 'Retrying... (attempt ' + self.consecutiveFailures + '/' + MAX_FAILURES + ')', '');
@@ -1596,6 +1547,7 @@
             var arc = Math.min(100, Math.max(0, score)) / 100;
             $('.be-sm-gauge').each(function() {
                 this.style.setProperty('--sm-arc', arc);
+
                 $(this).html(
                     '<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
                         '<circle class="be-sm-gauge-track" cx="100" cy="100" r="84"></circle>' +
@@ -1898,6 +1850,7 @@
             var result    = [];
 
             var m = origLines.length, n = currLines.length;
+
             var maxLines = 2000;
             var truncated = false;
             if (m > maxLines || n > maxLines) {
@@ -1986,7 +1939,9 @@
                 $btn.prop('disabled', false).text('Restore Original');
                 if (resp.success) {
                     $('#be-diff-modal').hide();
+
                     $('#be-findings-tbody tr[data-file="' + file + '"]').fadeOut(400, function() { $(this).remove(); });
+
                     var $notice = $('<div class="notice notice-success is-dismissible"><p>'
                         + '<strong>File restored:</strong> ' + self.escHtml(file)
                         + '<br><small>Backup saved. Restored from: ' + self.escHtml(resp.data.restored_from) + '</small>'
@@ -2020,7 +1975,7 @@
                 || p.indexOf('wp-admin/') === 0
                 || p.indexOf('wp-content/plugins/') === 0
                 || p.indexOf('wp-content/themes/') === 0
-                || /^wp-[a-z].*\.php$/.test(p); // root-level core files like wp-login.php
+                || /^wp-[a-z].*\.php$/.test(p);
         },
 
         escHtml: function(str) {
@@ -2273,6 +2228,45 @@
         }
     };
 
+    var BotChallengeSettings = {
+        init: function() {
+            var self = this;
+            self.$toggle = $('#be-ch-toggle');
+            if (!self.$toggle.length) return;
+            self.$status = $('#be-ch-status');
+            self.$text   = $('#be-ch-text');
+
+            self.$toggle.on('change', function() {
+                self.save($(this).is(':checked'));
+            });
+        },
+
+        save: function(enabled) {
+            var self = this;
+            self.$status.text('Saving...').removeClass('success error');
+            $.post(ajaxurl, {
+                action:  'boteraser_save_bot_challenge',
+                nonce:   self.$toggle.data('nonce') || (window.boteraser_config && boteraser_config.nonce) || '',
+                enabled: enabled ? 1 : 0
+            })
+                .done(function(resp) {
+                    if (resp.success) {
+                        self.$status.text('Saved.').addClass('success');
+                        self.$text.text(enabled ? 'On' : 'Off');
+                    } else {
+                        self.$status.text('Error: ' + (resp.data || '')).addClass('error');
+                        self.$toggle.prop('checked', !enabled);
+                    }
+                    setTimeout(function() { self.$status.text('').removeClass('success error'); }, 2500);
+                })
+                .fail(function() {
+                    self.$status.text('Network error.').addClass('error');
+                    self.$toggle.prop('checked', !enabled);
+                    setTimeout(function() { self.$status.text('').removeClass('error'); }, 2500);
+                });
+        }
+    };
+
     var SpamSensitivitySettings = {
         init: function() {
             var self = this;
@@ -2403,6 +2397,7 @@
         IPSourceSettings.init();
         ContributeSettings.init();
         CommentGuardSettings.init();
+        BotChallengeSettings.init();
         SpamSensitivitySettings.init();
         SpamAutoDelete.init();
         ScannerTabs.init();
@@ -2434,6 +2429,7 @@
                         $status.text('WAF rules are up to date.').addClass('success');
                         setTimeout(function() { $status.text('').removeClass('success error'); }, 4000);
                     } else {
+
                         $status.text('Sync failed: ' + (d ? d.message : (resp.data || 'unknown error'))).addClass('error');
                     }
                 })

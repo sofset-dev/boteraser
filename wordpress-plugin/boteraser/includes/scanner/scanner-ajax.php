@@ -1,6 +1,5 @@
 <?php
 
-
 if (!defined('ABSPATH')) exit;
 
 require_once __DIR__ . '/scan-engine.php';
@@ -224,7 +223,7 @@ function boteraser_ajax_save_notify() {
                 if ($addr === '') continue;
                 $cleaned = sanitize_email($addr);
                 if (!is_email($cleaned)) {
-                    /* translators: %s: invalid email address */
+
                     wp_send_json_error(sprintf(__('Invalid email address: %s', 'bot-eraser'), $addr));
                 }
                 $valid[] = $cleaned;

@@ -1,6 +1,20 @@
 (function () {
     'use strict';
 
+    (function () {
+        var kinds = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown'];
+        function used(e) {
+            if (!e.isTrusted) return;
+            if (e.pointerType === 'mouse' && window.outerHeight - window.innerHeight > 40
+                && Math.abs(e.screenX - e.clientX) < 2 && Math.abs(e.screenY - e.clientY) < 2) return;
+            kinds.forEach(function (k) { window.removeEventListener(k, used, true); });
+            var m = /(?:^|; )be_act=(\d+)/.exec(document.cookie);
+            document.cookie = 'be_act=' + ((m ? +m[1] : 0) + 1) + '; path=/; max-age=86400; samesite=lax' + (location.protocol === 'https:' ? '; secure' : '');
+        }
+        kinds.forEach(function (k) { window.addEventListener(k, used, { capture: true, passive: true }); });
+    })();
+
+    if (/(?:^|; )be_seen=1/.test(document.cookie)) return;
 
     var pageLoadTime = Date.now();
     var mouseMoved = false;
@@ -63,7 +77,6 @@
     document.addEventListener('input', function () {
         fieldEdits++;
     }, { passive: true });
-
 
     function measureFonts() {
         try {
@@ -162,6 +175,7 @@
         } catch (e) {}
 
         return {
+
             webdriver:          navigator.webdriver === true,
             phantom:            (typeof window.callPhantom !== 'undefined' || typeof window._phantom !== 'undefined'),
             nightmare:          (typeof window.__nightmare !== 'undefined'),
@@ -193,6 +207,32 @@
         };
     }
 
+    function check(r, nonce) {
+        var from = r.check.split('/').slice(0, 3).join('/');
+        var f = document.createElement('iframe');
+        f.style.cssText = 'position:absolute;left:-9999px;width:300px;height:150px;border:0';
+        f.setAttribute('aria-hidden', 'true');
+        f.tabIndex = -1;
+        window.addEventListener('message', function done(e) {
+            if (e.origin !== from || e.source !== f.contentWindow || !e.data) return;
+            window.removeEventListener('message', done);
+            f.remove();
+            if (e.data.ok) {
+                var data = new FormData();
+                data.append('action', 'bot_eraser_fingerprint');
+                data.append('nonce', nonce);
+                data.append('ok', e.data.ok);
+                var xhr = new XMLHttpRequest();
+                xhr.open('POST', botEraserFP.ajax_url, true);
+                xhr.send(data);
+            } else if (e.data.ask) {
+                window.location.replace(r.page);
+            }
+        });
+        f.src = r.check;
+        document.body.appendChild(f);
+    }
+
     function send(nonce, measures, retried) {
         var data = new FormData();
         data.append('action', 'bot_eraser_fingerprint');
@@ -206,6 +246,7 @@
                 try {
                     var r = JSON.parse(xhr.responseText);
                     if (r && r.redirect) window.location.replace(r.redirect);
+                    else if (r && r.check) check(r, nonce);
                     else if (r && r.nonce && !retried) send(r.nonce, measures, true);
                 } catch (e) {}
             }
@@ -220,6 +261,7 @@
             sent = true;
             if (window.botEraserFP) send(botEraserFP.nonce, JSON.stringify(collectMeasures()), false);
         }
+
         document.addEventListener('submit', sendOnce, { passive: true });
         window.addEventListener('pagehide', sendOnce, { passive: true });
         setTimeout(sendOnce, 4000);

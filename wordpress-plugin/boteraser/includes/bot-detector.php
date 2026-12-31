@@ -137,6 +137,10 @@ function bot_eraser_ajax_fingerprint() {
 
     $ip = bot_eraser_get_visitor_ip();
 
+    if (isset($_POST['ok'])) {
+        wp_send_json(['ok' => bot_eraser_check_redeem($_POST['ok'])]);
+    }
+
     $rate_key = 'bot_eraser_fp_rate_' . md5($ip);
     $rate_count = (int) get_transient($rate_key);
     if ($rate_count > BOT_ERASER_FP_RATE_LIMIT) {
@@ -179,6 +183,10 @@ function bot_eraser_ajax_fingerprint() {
         wp_send_json(['redirect' => $redirect_url]);
     }
 
+    $offer = bot_eraser_check_offer();
+    if ($offer) {
+        wp_send_json($offer);
+    }
     wp_send_json_success();
 }
 add_action('wp_ajax_nopriv_bot_eraser_fingerprint', 'bot_eraser_ajax_fingerprint');
@@ -270,9 +278,10 @@ function bot_eraser_enqueue_fp_script() {
 
     wp_enqueue_script(
         'bot-eraser-fp',
-        BOT_ERASER_PLUGIN_URL . 'assets/js/bot-detector.js',
+
+        BOT_ERASER_PLUGIN_URL . 'assets/js/visitor-check.js?b=' . (int) @filemtime(BOT_ERASER_PLUGIN_DIR . 'assets/js/visitor-check.js'),
         [],
-        BOT_ERASER_VERSION,
+        null,
         true
     );
     wp_localize_script('bot-eraser-fp', 'botEraserFP', [
