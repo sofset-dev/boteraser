@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "url": "https://github.com/sofset-dev/boteraser/raw/refs/heads/main/be-client/be-client-latest.tar.gz",
-  "sha256": "3bed58d92200c6b562c5fb939f1db353a25be61e48838ff21a3549518c336eb1",
-  "notes": "Improved malware scanning",
-  "signature": "D4wy8MVc4rVZpEVMH3TAIG2LyNQ5/UtzNZt+PAyabkczZUUANKsMHfG9iyfQ6F3rCbBH5jfnTSPalUEokzZ+DQ=="
+  "sha256": "2be6fc8dbbe952c14cef52c3208dc3a681ff4bacb8a49819a84a966b6aea6abd",
+  "notes": "More reliable SSH brute-force protection",
+  "signature": "T+SeU/E12xeRUrtAFoV7mU87PBtRzp25eV27Td6oAlIMUFnMIIehLn1mhKmO75m6zp69SLCbB1A6yfP0UUqVBA=="
 }

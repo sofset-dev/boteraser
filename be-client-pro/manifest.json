@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "url": "https://github.com/sofset-dev/boteraser/raw/refs/heads/main/be-client-pro/be-client-pro-latest.tar.gz",
-  "sha256": "b4f2d022e0012dccc0febfdf6d57cbe5670bf5cbd754bf7fa2dc7ebb63173f28",
-  "notes": "More reliable B1 fingerprint detection",
-  "signature": "ft2w8kj/0qBMZg26BSG9oiE3ktFb4r6gJkT4B3K68jQgFJquT9HC4X8OuNiFB3aDC9VTEviBpz8vfjPra96OBA=="
+  "sha256": "4d95804b5af520bc3104d48a4e00b2708c6dfd4a19e70d18cb00e97e92457b0a",
+  "notes": "More reliable SSH brute-force protection",
+  "signature": "jdsPOSN9hDHLCUlzkrdKcbO+W6hlaFNY0L2OuYxpXpetTp4Jo528WUbYeeXHn6Oc3yIxg9eItqdRzO06lSgYDw=="
 }
