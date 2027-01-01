@@ -177,10 +177,7 @@ function bot_eraser_ts_handle_request() {
         bot_eraser_send_telemetry($result, ['ip' => $ip, 'ptr' => $ctx['ptr'] ?: '', 'token' => $token]);
         $GLOBALS['bot_eraser_capture_token'] = $token;
 
-        if (!headers_sent()) {
-            header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0', true);
-            header('Pragma: no-cache', true);
-        }
+        bot_eraser_never_cache();
 
         if (($result['path'] ?? '') === 'B' && function_exists('bot_eraser_emit_analyze_capture')) {
             bot_eraser_emit_analyze_capture($token, true);

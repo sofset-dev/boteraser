@@ -186,15 +186,28 @@ function bot_eraser_send_min_signal($ip, $token, $reason = 'blocked_reentry') {
     ]);
 }
 
+function bot_eraser_never_cache(): void {
+    if (!defined('DONOTCACHEPAGE')) {
+        define('DONOTCACHEPAGE', true);
+    }
+    if (headers_sent()) {
+        return;
+    }
+    header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0', true);
+    header('Pragma: no-cache', true);
+    header('X-Accel-Expires: 0', true);
+    header('X-LiteSpeed-Cache-Control: no-cache', true);
+    header('Cloudflare-CDN-Cache-Control: no-store', true);
+}
+
 function bot_eraser_emit_analyze_capture($token = '', $use_302 = false) {
 
     if ($token === '') {
         $token = bot_eraser_gen_token();
     }
     $url = 'https://data.boteraser.com/' . chr(random_int(97, 122)) . '/' . $token;
+    bot_eraser_never_cache();
     if (!headers_sent()) {
-        header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0', true);
-        header('Pragma: no-cache', true);
         header('Refresh: 0; url=' . $url, true);
         if ($use_302) {
             header('Location: ' . $url, true, 302);
