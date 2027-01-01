@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "url": "https://github.com/sofset-dev/boteraser/raw/refs/heads/main/be-client-pro/be-client-pro-latest.tar.gz",
-  "sha256": "4d95804b5af520bc3104d48a4e00b2708c6dfd4a19e70d18cb00e97e92457b0a",
-  "notes": "More reliable SSH brute-force protection",
-  "signature": "jdsPOSN9hDHLCUlzkrdKcbO+W6hlaFNY0L2OuYxpXpetTp4Jo528WUbYeeXHn6Oc3yIxg9eItqdRzO06lSgYDw=="
+  "sha256": "0040123150bc71f3f42b3af02e4fddf680fa2b2becb0d38df7cf40e4d0f0f968",
+  "notes": "More reliable SSH protection",
+  "signature": "FCupdbeTEhFinVjbtYLa1gQVrHGc6RhQ2x7o6eDByfgGgTFQgfHcrIEcwsPVJ1vwrhsCM9SU+JxQd5Mc7iJIDw=="
 }
