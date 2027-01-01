@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "url": "https://github.com/sofset-dev/boteraser/raw/refs/heads/main/be-client-ultra/be-client-ultra-latest.tar.gz",
-  "sha256": "b81141f251ba39d2515af1a845ae0ffc87c73be89c55a54ef8cd4a4697885d84",
+  "sha256": "10c30d9681ae59a3e8e977269d76504c354fdebf1f4d195ca52c7a5d9bd6f282",
   "notes": "More reliable B1 fingerprint detection",
-  "signature": "4elmhj78mj4BAb0NUoK4AVayxk8KcylWL5ab70RwOSDl24HaMsqeqzB4Aa2fYpCbOTTWJyV5lqEdaiUUXsLhBg=="
+  "signature": "ZwTHVN+wOtuHR0QOHxHo41InCDQ44OzHquRQAU6biWeBCbN3E1Z2pRBSuZmU+UuY5oX2vWqa72Wj6IBYdfAgCg=="
 }
