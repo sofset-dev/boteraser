@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "url": "https://github.com/sofset-dev/boteraser/raw/refs/heads/main/be-client-ultra/be-client-ultra-latest.tar.gz",
-  "sha256": "8ec0d0a030b71bceace7c5f77d9077c38deb40ece38969956aaa30fa90c650b3",
-  "notes": "More reliable SSH protection",
-  "signature": "rSnVzBQr0EbLIMILP5/tOc/vESgK5Npshf4ygIY4sHj8rTMRFJWU47ZcQvLnuSK75x8v1kT/0UzDOJ4MtSrEAA=="
+  "sha256": "7bfff38ddc9cdb26fc238c838aba6b176bbb3d9402b9c04f73a0a7129f4c373a",
+  "notes": "The right port is now labelled LAN",
+  "signature": "TZ71W7lBJtPfdSyv50j5HKe6OylOdMGzB6ha5cRCuWuodl6RMTItFcODPm2gs59j3YK44n/ctyEyRLWuXGGCBw=="
 }
